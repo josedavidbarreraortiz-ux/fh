@@ -1,0 +1,105 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0d47a1 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: auto; /* Allow scrolling if content overflows */
+}
+.form-container {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 420px; /* Increased max-width slightly */
+    animation: fadeIn 0.5s ease-out;
+    margin: 1.5rem; /* Add margin for small screens */
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.form-toggle-btn {
+    background-color: #4f46e5; /* Indigo-600 */
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    border: none;
+    display: block; /* Ensure it takes full width below input */
+    width: 100%; /* Full width */
+    margin-top: 1.5rem;
+}
+.form-toggle-btn:hover {
+    background-color: #4338ca; /* Indigo-700 */
+}
+.input-group {
+    margin-bottom: 1rem;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #4b5563; /* Gray-700 */
+}
+.input-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db; /* Gray-300 */
+    border-radius: 0.5rem;
+    outline: none;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.input-group input:focus {
+    border-color: #4f46e5; /* Indigo-600 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Indigo-400 with opacity */
+}
+.submit-btn {
+    background-color: #22c55e; /* Green-500 */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    border: none;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+.submit-btn:hover {
+    background-color: #16a34a; /* Green-600 */
+}
+.text-link {
+    color: #4f46e5; /* Indigo-600 */
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+.text-link:hover {
+    color: #3730a3; /* Indigo-800 */
+    text-decoration: underline;
+}
+.message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #333;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: none; /* Hidden by default */
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translate(-50%, -70%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}

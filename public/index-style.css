@@ -1,0 +1,713 @@
+/* index-style.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: #0d47a1; /* Fondo azul oscuro general para todo el header */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.main-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px; /* Ajuste el padding para el contenedor principal de la navegación */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white; /* Color del logo en blanco */
+    text-decoration: none;
+}
+
+.nav-links-main { /* Renombrado para diferenciar de las nav-links de categoría */
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin-right: auto; /* Empuja los elementos a la derecha */
+    margin-left: 2rem; /* Espacio entre el logo y los enlaces principales */
+}
+
+.nav-links-main a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links-main a:hover {
+    color: #e0e0e0;
+}
+
+/* Nuevos estilos para los iconos de cuenta y carrito */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Espacio entre los elementos de Mi cuenta y Mi carrito */
+    color: white;
+}
+
+.header-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit; /* Hereda el color blanco del contenedor */
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.header-icon-item:hover {
+    color: #e0e0e0;
+}
+
+.header-icon-item .fa-solid {
+    font-size: 1.5rem; /* Tamaño de los iconos */
+    margin-bottom: 5px; /* Espacio entre el icono y el texto */
+}
+
+.icon-divider {
+    height: 40px; /* Altura de la línea divisoria */
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.5); /* Color de la línea divisoria */
+    margin: 0 10px; /* Espacio alrededor del divisor */
+}
+
+/* Categorías de productos */
+.categories-nav {
+    background-color: #ff6b6b; /* Fondo naranja/rojo para la barra de categorías */
+    padding: 0.7rem 0;
+    color: white;
+    text-align: center;
+    white-space: nowrap; /* Evita que los elementos se envuelvan */
+    overflow-x: auto; /* Permite el desplazamiento horizontal */
+    -webkit-overflow-scrolling: touch; /* Suaviza el desplazamiento en iOS */
+}
+
+.categories-list {
+    list-style: none;
+    display: inline-flex; /* Para que los ítems estén en una sola línea */
+    gap: 2rem;
+    padding: 0 20px; /* Padding para los extremos en scroll */
+}
+
+.categories-list a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.categories-list a:hover {
+    color: #f0f0f0;
+}
+
+/* Estilos para el menú móvil (si se implementa con JavaScript) */
+.nav-links-mobile {
+    display: none; /* Por defecto oculto */
+    flex-direction: column;
+    background: #0d47a1;
+    width: 100%;
+    position: absolute;
+    top: 60px; /* Ajusta según la altura de tu header principal */
+    left: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    padding: 1rem 0;
+    z-index: 999;
+}
+
+.nav-links-mobile.active {
+    display: flex;
+}
+
+.nav-links-mobile li {
+    list-style: none;
+    text-align: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-links-mobile li:last-child {
+    border-bottom: none;
+}
+
+.nav-links-mobile a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    display: block;
+}
+
+/* Hero Section */
+.hero {
+    background: url('https://via.placeholder.com/1500x800/6A5ACD/FFFFFF?text=Fondo+Tecnologico') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 150px 0 100px; /* Ajustado el padding-top para el header fijo */
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+    position: relative; /* Para el overlay */
+    z-index: 1; /* Asegura que esté por encima del fondo pero debajo del header */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Oscurecer el fondo */
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+
+/* Call to Action Button */
+.cta-button {
+    display: inline-block;
+    background: #FF6B6B;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.cta-button:hover {
+    background: #FF4F4F;
+    transform: translateY(-3px);
+}
+
+.section-title {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: #0d47a1;
+    font-weight: bold;
+}
+
+/* Products Section */
+.products {
+    padding: 80px 0;
+    background: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.product-card {
+    background: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.6rem;
+    color: #0d47a1;
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.product-card .price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #FF6B6B;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.products-button {
+    margin-top: 4rem;
+    display: inline-block;
+    background: #0d47a1; /* Azul oscuro para este botón */
+}
+
+.products-button:hover {
+    background: #0a3d62; /* Un azul un poco más oscuro al pasar el ratón */
+}
+
+/* Carousel Styles */
+.carousel-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    overflow: hidden;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 1000px; /* Ancho máximo para el carrusel */
+    margin: 0 auto;
+}
+
+.carousel {
+    position: relative;
+    height: 400px; /* Ajusta la altura del carrusel según tus imágenes */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    display: flex; /* Usar flexbox para centrar la imagen si es necesario */
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+/* Nuevas reglas para las imágenes del carrusel */
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cubre el área manteniendo la relación de aspecto. Puedes probar 'contain' o 'fill' */
+    display: block; /* Elimina espacio extra que algunos navegadores agregan a las imágenes */
+}
+
+/* Remover o ajustar estilos de texto si ya no son necesarios */
+.carousel-content h3,
+.carousel-content p {
+    display: none; /* Oculta el contenido de texto si no lo necesitas más */
+}
+
+/* Estilos de navegación del carrusel (mantenerlos igual) */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+    left: 20px;
+}
+
+.carousel-next {
+    right: 20px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* Action Buttons Section */
+.action-buttons {
+    padding: 80px 0;
+    background: #f0f0f0;
+    text-align: center;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 2rem;
+}
+
+.secondary-button {
+    background: #0d47a1;
+    color: white;
+    font-size: 1.1rem;
+    padding: 15px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.secondary-button:hover {
+    background: #0a3d62;
+    transform: translateY(-5px);
+}
+
+.secondary-button .fas {
+    font-size: 1.5rem;
+}
+
+/* Features Section */
+.features-section {
+    padding: 100px 0;
+    background: white;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.feature-item {
+    background: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feature-item .icon {
+    font-size: 3.5rem;
+    color: #FF6B6B;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 1.8rem;
+    color: #0d47a1;
+    margin-bottom: 15px;
+}
+
+.feature-item p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+    margin-bottom: 1rem;
+    color: #667eea;
+}
+
+.footer-section a {
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #667eea;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    margin: 0 10px;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #667eea;
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Floating Action Buttons */
+.floating-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 990; /* Debajo del header pero encima de la mayoría del contenido */
+}
+
+.floating-buttons button {
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.floating-buttons button:hover {
+    background: #FF4F4F;
+    transform: scale(1.1);
+}
+
+/* Fade-in Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .nav-links-main {
+        display: none; /* Oculta los enlaces principales en pantallas pequeñas */
+    }
+    
+    .hamburger-menu {
+        display: block; /* Muestra el botón de hamburguesa */
+        font-size: 1.8rem;
+        color: white; /* Color del icono de hamburguesa */
+        cursor: pointer;
+    }
+
+    .header-icons {
+        gap: 15px;
+    }
+
+    .header-icon-item {
+        font-size: 0.8rem;
+    }
+
+    .header-icon-item .fa-solid {
+        font-size: 1.3rem;
+    }
+
+    .categories-nav {
+        justify-content: flex-start; /* Alinea las categorías a la izquierda para el scroll */
+    }
+
+    .categories-list {
+        gap: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .product-grid, .button-grid, .features-grid, .footer-content {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+
+    .product-card, .feature-item {
+        padding: 20px;
+    }
+
+    .product-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .product-card .price {
+        font-size: 1.2rem;
+    }
+
+    .secondary-button {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+    .feature-item .icon {
+        font-size: 3rem;
+    }
+
+    .feature-item h3 {
+        font-size: 1.5rem;
+    }
+
+    .footer-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-content {
+        text-align: center;
+    }
+
+    .floating-buttons {
+        bottom: 15px;
+        right: 15px;
+        gap: 8px;
+    }
+
+    .floating-buttons button {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* More specific adjustments for very small screens */
+    .hero {
+        padding-top: 120px;
+    }
+    .products {
+        padding: 60px 0;
+    }
+    .action-buttons, .features-section, .carousel-section {
+        padding: 60px 0;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Even smaller adjustments */
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .cta-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
