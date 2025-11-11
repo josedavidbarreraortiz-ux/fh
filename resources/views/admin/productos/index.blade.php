@@ -15,6 +15,11 @@
                         <a href="{{ route('admin.productos.create') }}" class="btn btn-light btn-sm">
                             <i class="fas fa-plus"></i> Nuevo Producto
                         </a>
+                        <a href="http://127.0.0.1:8000/pdf/test" class="btn btn-danger">
+    <i class="fas fa-file-pdf"></i> Exportar PDF
+</a>
+
+
                     </div>
                 </div>
             </div>
@@ -46,15 +51,28 @@
                                 <td>{{ $producto->categoria->categoria_nombre ?? 'N/A' }}</td>
                                 <td>{{ $producto->inventario->inventario_stock_actual ?? 0 }}</td>
                                 <td>
-                                    <a href="{{ route('admin.productos.show', $producto->producto_id) }}" class="btn btn-info btn-sm">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="{{ route('admin.productos.edit', $producto->producto_id) }}" class="btn btn-warning btn-sm">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    <a href="{{ route('admin.productos.inventory', $producto->producto_id) }}" class="btn btn-success btn-sm">
-                                        <i class="fas fa-boxes"></i>
-                                    </a>
+                                <td>
+    <!-- Editar -->
+    <a href="{{ route('admin.productos.edit', $producto) }}" class="btn btn-warning btn-sm">
+        <i class="fas fa-edit"></i>
+    </a>
+
+    <!-- Inventario -->
+    <a href="{{ route('admin.productos.inventory', $producto) }}" class="btn btn-success btn-sm">
+        <i class="fas fa-boxes"></i>
+    </a>
+
+    <!-- Eliminar -->
+    <form action="{{ route('admin.productos.destroy', $producto) }}" method="POST" style="display:inline-block;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger btn-sm"
+                onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+            <i class="fas fa-trash"></i>
+        </button>
+    </form>
+</td>
+
                                 </td>
                             </tr>
                             @endforeach

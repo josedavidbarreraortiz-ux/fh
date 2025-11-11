@@ -13,7 +13,7 @@ class InventarioController extends Controller
 {
     public function index()
     {
-        $inventario = Inventario::with(['producto', 'producto.categoria', 'ubicacion'])
+        $inventario = Inventario::with(['producto', 'producto.categoria'])
                                ->orderBy('inventario_stock_actual', 'asc')
                                ->paginate(15);
         
@@ -26,7 +26,7 @@ class InventarioController extends Controller
 
     public function show($id)
     {
-        $inventario = Inventario::with(['producto', 'producto.categoria', 'ubicacion', 'movimientos'])
+        $inventario = Inventario::with(['producto', 'producto.categoria', 'movimientos'])
                                ->findOrFail($id);
         
         $movimientos = MovimientoInventario::with(['producto', 'user'])

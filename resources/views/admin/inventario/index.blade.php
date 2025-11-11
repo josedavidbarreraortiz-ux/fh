@@ -12,12 +12,6 @@
                         <i class="fas fa-boxes"></i> Gestión de Inventario
                     </h3>
                     <div class="card-tools">
-                        <a href="{{ route('admin.inventario.stock-critico') }}" class="btn btn-danger btn-sm">
-                            <i class="fas fa-exclamation-triangle"></i> Stock Crítico
-                            @if($stockCritico > 0)
-                            <span class="badge badge-light">{{ $stockCritico }}</span>
-                            @endif
-                        </a>
                     </div>
                 </div>
             </div>
@@ -73,8 +67,12 @@
                                         @endif
                                     </td>
                                     <td>{{ $item->inventario_ubicacion ?? 'N/A' }}</td>
-                                    <td>{{ $item->inventario_fecha_actualizacion ? $item->inventario_fecha_actualizacion->format('d/m/Y') : 'N/A' }}</td>
                                     <td>
+    {{ $item->inventario_fecha_actualizacion 
+        ? \Carbon\Carbon::parse($item->inventario_fecha_actualizacion)->format('d/m/Y') 
+        : 'N/A' }}
+</td>
+
                                         <div class="btn-group">
                                             <a href="{{ route('admin.inventario.show', $item->inventario_id) }}" 
                                                class="btn btn-info btn-sm" title="Ver">

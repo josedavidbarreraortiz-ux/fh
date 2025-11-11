@@ -10,12 +10,20 @@ class AdminEmailMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        $allowedEmail = 'admin@fh.com'; // tu email de admin
-
-        if (!Auth::check() || Auth::user()->email !== $allowedEmail) {
-            return redirect('/')->with('error', 'No tienes acceso a esta sección');
+        $allowedEmail = 'admin@fh.com';
+    
+        if (!Auth::check()) {
+            return redirect('/')->with('error', 'Debes iniciar sesión');
         }
-
-        return $next($request);
+    
+        $user = Auth::user();
+    
+        // ✅ Permitir si es el email configurado o si tiene el rol "Administrador"
+        if ($user->email === $allowedEmail || $user->hasRole('Administrador')) {
+            return $next($request);
+        }
+    
+        return redirect('/')->with('error', 'No tienes acceso a esta sección');
     }
+    
 }

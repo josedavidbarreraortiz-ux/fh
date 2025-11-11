@@ -13,6 +13,7 @@ class Venta extends Model
     protected $primaryKey = 'venta_codigo';
     public $incrementing = false;
     protected $keyType = 'int';
+    public $timestamps = false;
 
     protected $casts = [
         'venta_fecha' => 'date', // Convierte el string a Carbon

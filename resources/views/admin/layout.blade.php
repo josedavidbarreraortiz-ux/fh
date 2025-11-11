@@ -78,11 +78,7 @@
         </a>
         <a href="{{ route('admin.inventario.index') }}" class="{{ request()->routeIs('admin.inventario.*') ? 'active' : '' }}">
             <i class="bi bi-clipboard-check"></i> Inventario
-        </a>
-        <a href="{{ route('admin.movimientos-inventario.index') }}" class="{{ request()->routeIs('admin.movimientos-inventario.*') ? 'active' : '' }}">
-            <i class="bi bi-arrow-left-right"></i> Movimientos
-        </a>
-        </a>
+        
         <form method="POST" action="{{ route('logout') }}" class="mt-3">
             @csrf
             <button type="submit" class="btn btn-danger w-100">

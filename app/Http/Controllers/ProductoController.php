@@ -4,36 +4,78 @@ namespace App\Http\Controllers;
 
 use App\Models\Producto;
 use App\Models\Categoria;
-use App\Models\Inventario;
-use App\Models\Atributo;
-use App\Models\AtributoValores;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Barryvdh\DomPDF\Facade\Pdf;
+
+
+
 
 class ProductoController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource for customers.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $productos = Producto::with(['categoria', 'inventario'])
-                            ->orderBy('producto_id', 'desc')
-                            ->paginate(20);
-        
-        return view('admin.products_inventory', compact('productos'));
+        $query = Producto::with(['categoria', 'inventario']);
+    
+        // 👇 Ajusta según tu BD: si producto_estado es 'ACTIVO' (texto), cambia aquí
+        $query->where('producto_estado', 'Disponible');
+    
+        // 🔹 Filtro por nombre
+        if ($request->filled('nombre')) {
+            $query->where('producto_nombre', 'LIKE', "%{$request->nombre}%");
+        }
+    
+        // 🔹 Filtro por categoría
+        if ($request->filled('categoria_id')) {
+            $query->where('categoria_id', $request->categoria_id);
+        }
+    
+        // 🔹 Filtro por marca
+        if ($request->filled('marca')) {
+            $query->where('producto_marca', 'LIKE', "%{$request->marca}%");
+        }
+    
+        // 🔹 Filtro por rango de precios
+        if ($request->filled('precio_min')) {
+            $query->where('producto_precio_venta', '>=', $request->precio_min);
+        }
+        if ($request->filled('precio_max')) {
+            $query->where('producto_precio_venta', '<=', $request->precio_max);
+        }
+    
+        // 🔹 Filtros dinámicos por atributos
+        if ($request->has('atributos')) {
+            foreach ($request->atributos as $atributoId => $valorId) {
+                if ($valorId) {
+                    $query->whereHas('atributos', function($q) use ($atributoId, $valorId) {
+                        $q->where('atributos.atributo_id', $atributoId)
+                          ->where('atributo_valores.valor_id', $valorId);
+                    });
+                }
+            }
+        }
+    
+        $productos = $query->orderBy('producto_id', 'desc')->paginate(20);
+    
+        // 🔹 Pasamos categorías y atributos para el sidebar
+        $categorias = \App\Models\Categoria::all();
+        $atributos = \App\Models\Atributo::with('valores')->get();
+    
+        return view('products', compact('productos', 'categorias', 'atributos'));
     }
+    
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        $categorias = Categoria::where('estado', 1)->get();
-        $atributos = Atributo::with('valores')->get();
-        
-        return view('admin.products_create', compact('categorias', 'atributos'));
+        // Los clientes no crean productos
+        return redirect()->route('productos.index');
     }
 
     /**
@@ -41,60 +83,8 @@ class ProductoController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'producto_nombre' => 'required|string|max:100',
-            'producto_codigo_bar' => 'nullable|string|max:100|unique:productos,producto_codigo_bar',
-            'producto_precio_venta' => 'required|numeric|min:0',
-            'categoria_id' => 'required|exists:categoria,categoria_id',
-            'producto_marca' => 'required|string|max:100',
-            'tipo_unidad' => 'required|string|max:50',
-            'especificacion' => 'nullable|string',
-            'resumen' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'inventario_stock_actual' => 'required|integer|min:0',
-            'inventario_stock_minimo' => 'required|integer|min:0',
-            'inventario_stock_maximo' => 'required|integer|min:0',
-            'inventario_ubicacion' => 'required|string|max:100'
-        ]);
-
-        if ($validator->fails()) {
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput();
-        }
-
-        // Procesar imagen
-        $fotoPath = null;
-        if ($request->hasFile('foto')) {
-            $fotoPath = $request->file('foto')->store('productos', 'public');
-        }
-
-        // Crear producto
-        $producto = Producto::create([
-            'producto_codigo_bar' => $request->producto_codigo_bar,
-            'producto_nombre' => $request->producto_nombre,
-            'tipo_unidad' => $request->tipo_unidad,
-            'producto_precio_venta' => $request->producto_precio_venta,
-            'producto_marca' => $request->producto_marca,
-            'producto_estado' => 'Disponible',
-            'foto' => $fotoPath,
-            'categoria_id' => $request->categoria_id,
-            'especificacion' => $request->especificacion,
-            'resumen' => $request->resumen
-        ]);
-
-        // Crear registro de inventario
-        Inventario::create([
-            'producto_id' => $producto->producto_id,
-            'inventario_stock_actual' => $request->inventario_stock_actual,
-            'inventario_stock_minimo' => $request->inventario_stock_minimo,
-            'inventario_stock_maximo' => $request->inventario_stock_maximo,
-            'inventario_ubicacion' => $request->inventario_ubicacion,
-            'inventario_fecha_actualizacion' => now()
-        ]);
-
-        return redirect()->route('admin.productos.index')
-            ->with('success', 'Producto creado exitosamente');
+        // Los clientes no crean productos
+        return redirect()->route('productos.index');
     }
 
     /**
@@ -102,131 +92,62 @@ class ProductoController extends Controller
      */
     public function show($id)
     {
-        $producto = Producto::with(['categoria', 'inventario', 'garantias.garantia'])
-                          ->findOrFail($id);
+        $producto = Producto::with(['categoria', 'inventario'])
+                           ->where('producto_estado', 1)
+                           ->findOrFail($id);
+
+        return view('producto.show', compact('producto'));
+    }
+
+    /**
+     * Show products by category for customers.
+     */
+    public function porCategoria($categoriaId)
+    {
+        $categoria = Categoria::findOrFail($categoriaId);
         
-        return view('admin.products_show', compact('producto'));
+        $productos = Producto::with(['categoria', 'inventario'])
+                            ->where('categoria_id', $categoriaId)
+                            ->where('producto_estado', 1)
+                            ->orderBy('producto_nombre', 'asc')
+                            ->paginate(20);
+
+        return view('productos.categoria', compact('productos', 'categoria'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(string $id)
     {
-        $producto = Producto::with('inventario')->findOrFail($id);
-        $categorias = Categoria::where('estado', 1)->get();
-        $atributos = Atributo::with('valores')->get();
-        
-        return view('admin.products_edit', compact('producto', 'categorias', 'atributos'));
+        // Los clientes no editan productos
+        return redirect()->route('productos.index');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
-        $producto = Producto::findOrFail($id);
-
-        $validator = Validator::make($request->all(), [
-            'producto_nombre' => 'required|string|max:100',
-            'producto_codigo_bar' => 'nullable|string|max:100|unique:productos,producto_codigo_bar,' . $id . ',producto_id',
-            'producto_precio_venta' => 'required|numeric|min:0',
-            'categoria_id' => 'required|exists:categoria,categoria_id',
-            'producto_marca' => 'required|string|max:100',
-            'tipo_unidad' => 'required|string|max:50',
-            'especificacion' => 'nullable|string',
-            'resumen' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'producto_estado' => 'required|in:Disponible,No Disponible'
-        ]);
-
-        if ($validator->fails()) {
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput();
-        }
-
-        // Procesar imagen
-        $fotoPath = $producto->foto;
-        if ($request->hasFile('foto')) {
-            // Eliminar imagen anterior si existe
-            if ($fotoPath) {
-                Storage::disk('public')->delete($fotoPath);
-            }
-            $fotoPath = $request->file('foto')->store('productos', 'public');
-        }
-
-        $producto->update([
-            'producto_codigo_bar' => $request->producto_codigo_bar,
-            'producto_nombre' => $request->producto_nombre,
-            'tipo_unidad' => $request->tipo_unidad,
-            'producto_precio_venta' => $request->producto_precio_venta,
-            'producto_marca' => $request->producto_marca,
-            'producto_estado' => $request->producto_estado,
-            'foto' => $fotoPath,
-            'categoria_id' => $request->categoria_id,
-            'especificacion' => $request->especificacion,
-            'resumen' => $request->resumen
-        ]);
-
-        return redirect()->route('admin.productos.index')
-            ->with('success', 'Producto actualizado exitosamente');
+        // Los clientes no actualizan productos
+        return redirect()->route('productos.index');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        $producto = Producto::findOrFail($id);
-        
-        // Eliminar imagen si existe
-        if ($producto->foto) {
-            Storage::disk('public')->delete($producto->foto);
-        }
-        
-        // Eliminar inventario asociado
-        Inventario::where('producto_id', $id)->delete();
-        
-        $producto->delete();
-
-        return redirect()->route('admin.productos.index')
-            ->with('success', 'Producto eliminado exitosamente');
+        // Los clientes no eliminan productos
+        return redirect()->route('productos.index');
     }
+    public function exportPdf()
+{
+    $productos = Producto::with('categoria', 'inventario')->get();
+    $empresa_nombre = "Mi Empresa S.A.S.";
+    $empresa_logo = public_path('images/logo.jpg'); // Coloca tu logo en public/images/
 
-    /**
-     * Actualizar stock del producto
-     */
-    public function updateStock(Request $request, $id)
-    {
-        $request->validate([
-            'inventario_stock_actual' => 'required|integer|min:0',
-            'inventario_stock_minimo' => 'required|integer|min:0',
-            'inventario_stock_maximo' => 'required|integer|min:0',
-            'inventario_ubicacion' => 'required|string|max:100'
-        ]);
-
-        $inventario = Inventario::where('producto_id', $id)->first();
-        
-        if ($inventario) {
-            $inventario->update([
-                'inventario_stock_actual' => $request->inventario_stock_actual,
-                'inventario_stock_minimo' => $request->inventario_stock_minimo,
-                'inventario_stock_maximo' => $request->inventario_stock_maximo,
-                'inventario_ubicacion' => $request->inventario_ubicacion,
-                'inventario_fecha_actualizacion' => now()
-            ]);
-        } else {
-            Inventario::create([
-                'producto_id' => $id,
-                'inventario_stock_actual' => $request->inventario_stock_actual,
-                'inventario_stock_minimo' => $request->inventario_stock_minimo,
-                'inventario_stock_maximo' => $request->inventario_stock_maximo,
-                'inventario_ubicacion' => $request->inventario_ubicacion,
-                'inventario_fecha_actualizacion' => now()
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'Stock actualizado exitosamente');
-    }
+    $pdf = Pdf::loadView('admin.productos.pdf', compact('productos', 'empresa_nombre', 'empresa_logo'));
+    return $pdf->download('productos.pdf');
+}
 }

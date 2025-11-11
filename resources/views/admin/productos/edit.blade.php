@@ -27,7 +27,8 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.productos.update', $producto->producto_id) }}" method="POST" enctype="multipart/form-data">
+    <!-- Formulario Producto -->
+    <form action="{{ route('admin.productos.update', $producto) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         
@@ -35,7 +36,6 @@
             <!-- Información Básica -->
             <div class="form-section">
                 <h3>Información Básica</h3>
-                
                 <div class="form-group">
                     <label for="producto_nombre">Nombre del Producto *</label>
                     <input type="text" id="producto_nombre" name="producto_nombre" 
@@ -101,7 +101,7 @@
                     <label for="foto">Imagen del Producto</label>
                     @if($producto->foto)
                         <div style="margin-bottom: 10px;">
-                            <img src="{{ asset('storage/' . $producto->foto) }}" 
+                            <img src="{{ asset($producto->foto) }}" 
                                  alt="{{ $producto->producto_nombre }}" 
                                  style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px;">
                             <div>
@@ -119,15 +119,13 @@
                 <h3>Descripción</h3>
                 
                 <div class="form-group">
-                    <label for="resumen">Resumen (Breve descripción)</label>
-                    <textarea id="resumen" name="resumen" class="form-control" 
-                              rows="3">{{ old('resumen', $producto->resumen) }}</textarea>
+                    <label for="resumen">Resumen</label>
+                    <textarea id="resumen" name="resumen" class="form-control" rows="3">{{ old('resumen', $producto->resumen) }}</textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="especificacion">Especificaciones Técnicas</label>
-                    <textarea id="especificacion" name="especificacion" class="form-control" 
-                              rows="5">{{ old('especificacion', $producto->especificacion) }}</textarea>
+                    <textarea id="especificacion" name="especificacion" class="form-control" rows="5">{{ old('especificacion', $producto->especificacion) }}</textarea>
                 </div>
             </div>
         </div>
@@ -139,45 +137,6 @@
     </form>
 
     <!-- Sección para actualizar stock -->
-    <div class="stock-section">
-        <h3>Gestión de Inventario</h3>
-        <form action="{{ route('admin.productos.stock', $producto->producto_id) }}" method="POST">
-            @csrf
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="inventario_stock_actual">Stock Actual *</label>
-                    <input type="number" id="inventario_stock_actual" name="inventario_stock_actual" 
-                           value="{{ old('inventario_stock_actual', $producto->inventario->inventario_stock_actual ?? 0) }}" 
-                           min="0" required class="form-control">
-                </div>
-
-                <div class="form-group">
-                    <label for="inventario_stock_minimo">Stock Mínimo *</label>
-                    <input type="number" id="inventario_stock_minimo" name="inventario_stock_minimo" 
-                           value="{{ old('inventario_stock_minimo', $producto->inventario->inventario_stock_minimo ?? 5) }}" 
-                           min="0" required class="form-control">
-                </div>
-
-                <div class="form-group">
-                    <label for="inventario_stock_maximo">Stock Máximo *</label>
-                    <input type="number" id="inventario_stock_maximo" name="inventario_stock_maximo" 
-                           value="{{ old('inventario_stock_maximo', $producto->inventario->inventario_stock_maximo ?? 100) }}" 
-                           min="0" required class="form-control">
-                </div>
-
-                <div class="form-group">
-                    <label for="inventario_ubicacion">Ubicación en Bodega *</label>
-                    <input type="text" id="inventario_ubicacion" name="inventario_ubicacion" 
-                           value="{{ old('inventario_ubicacion', $producto->inventario->inventario_ubicacion ?? '') }}" 
-                           required class="form-control" placeholder="Ej: BOG-A01-1-1">
-                </div>
-            </div>
-            <div class="form-actions">
-                <button type="submit" class="btn btn-success">Actualizar Stock</button>
-            </div>
-        </form>
-    </div>
-</div>
 @endsection
 
 @push('styles')

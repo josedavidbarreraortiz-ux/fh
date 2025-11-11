@@ -136,14 +136,10 @@ class CategoriaController extends Controller
                          ->with('success', "Categoría {$estado} exitosamente.");
     }
 
-    public function productos($id)
+    public function productos($categoria_id)
     {
-        $categoria = Categoria::with('productos.inventario')->findOrFail($id);
-        $productos = $categoria->productos()
-                             ->with('inventario')
-                             ->orderBy('producto_nombre')
-                             ->paginate(20);
-
+        $categoria = Categoria::findOrFail($categoria_id);
+        $productos = Producto::where('categoria_id', $categoria_id)->with('categoria')->paginate(15);
         return view('admin.categorias.productos', compact('categoria', 'productos'));
     }
 }

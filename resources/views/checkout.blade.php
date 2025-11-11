@@ -7,7 +7,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <link rel="stylesheet" href="{{ asset('product-style.css') }}"> 
     <style>
-        /* Estilos específicos para la página de checkout */
+        /* === Estilos específicos para checkout === */
         .checkout-page {
             padding: 150px 0 50px;
             background: white;
@@ -43,47 +43,6 @@
             padding-bottom: 0.5rem;
         }
 
-        .product-summary-checkout {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            padding: 1rem;
-            border: 1px solid #eee;
-            border-radius: 10px;
-            background-color: #fff;
-        }
-
-        .product-summary-checkout img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .product-summary-details {
-            flex-grow: 1;
-        }
-
-        .product-summary-details h3 {
-            font-size: 1.3rem;
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .product-summary-details p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 0.25rem;
-        }
-
-        .product-summary-details .price {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #0d47a1;
-        }
-
         .form-group {
             margin-bottom: 1.5rem;
         }
@@ -95,10 +54,7 @@
             color: #333;
         }
 
-        .form-group input[type="text"],
-        .form-group input[type="email"],
-        .form-group input[type="tel"],
-        .form-group input[type="number"],
+        .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
@@ -146,12 +102,6 @@
         .payment-option input[type="radio"] {
             margin-right: 0.5rem;
             accent-color: #667eea;
-        }
-
-        .payment-option.selected {
-            border-color: #0d47a1;
-            background-color: #e0e7ff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .order-summary {
@@ -211,7 +161,6 @@
             box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
         }
 
-        /* Responsive adjustments for smaller screens */
         @media (max-width: 768px) {
             .checkout-container {
                 padding: 1.5rem;
@@ -222,11 +171,6 @@
             }
             .section-title {
                 font-size: 1.5rem;
-            }
-            .product-summary-checkout {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
             }
             .payment-options {
                 flex-direction: column;
@@ -252,7 +196,6 @@
 
         <div class="header-icons">
             @guest
-                <!-- Si NO está logueado -->
                 <a href="{{ route('auth.form') }}" class="header-icon-item">
                     <i class="fa-solid fa-user"></i>
                     <span>Iniciar sesión</span>
@@ -260,7 +203,6 @@
             @endguest
 
             @auth
-                <!-- Si está logueado -->
                 <a href="{{ route('dashboard.cliente') }}" class="header-icon-item">
                     <i class="fa-solid fa-user"></i>
                     <span>{{ Auth::user()->name }}</span>
@@ -283,7 +225,6 @@
         </div>
     </div>
 
-    <!-- 🔽 Categorías -->
     <div class="categories-nav">
         <ul class="categories-list">
             <li><a href="{{ route('productos.categoria', 1) }}">Electrónica</a></li>
@@ -296,144 +237,125 @@
     </div>
 </header>
 
-    <section class="checkout-page">
-        <div class="container checkout-container">
-            <h1>Finalizar Compra</h1>
+<section class="checkout-page">
+    <div class="container checkout-container">
+        <h1>Finalizar Compra</h1>
 
-            <h2 class="section-title">Resumen de tu Producto</h2>
-            <div id="productSummaryCheckout" class="product-summary-checkout">
-                @if ($producto)
-                    <img src="{{ $producto->foto }}" alt="{{ $producto->producto_nombre }}">
-                    <div class="product-summary-details">
-                        <h3>{{ $producto->producto_nombre }}</h3>
-                        <p>{{ $producto->producto_descripcion }}</p>
-                        <p>Categoría: {{ $producto->categoria->categoria_nombre }}</p>
-                        <p class="price">${{ number_format($producto->producto_precio_venta, 2) }}</p>
-                    </div>
-                @else
-                    <p>No se encontró el producto. Asegúrate de seleccionarlo correctamente.</p>
-                @endif
+        <form id="checkoutForm" action="{{ route('checkout.store') }}" method="POST">
+            @csrf
+
+            <h2 class="section-title">Información del Cliente</h2>
+
+            <div class="form-group">
+                <label for="fullName">Nombre Completo</label>
+                <input type="text" id="fullName" name="fullName" value="{{ Auth::user()->name ?? old('fullName') }}" required>
             </div>
 
-            <form id="checkoutForm" action="{{ route('checkout.store') }}" method="POST">
-    @csrf
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" value="{{ Auth::user()->email ?? old('email') }}" required>
+            </div>
 
-    <h2 class="section-title">Información del Cliente</h2>
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" value="{{ old('telefono') }}" required>
+            </div>
 
-    <div class="form-group">
-        <label for="fullName">Nombre Completo</label>
-        <input type="text" id="fullName" name="fullName" value="{{ Auth::user()->name ?? old('fullName') }}" required>
+            <div class="form-group">
+                <label for="direccion">Dirección</label>
+                <input type="text" id="direccion" name="direccion" value="{{ old('direccion') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="documento">Número de Documento</label>
+                <input type="text" id="numero_documento" name="numero_documento" value="{{ old('numero_documento') }}" required>
+            </div>
+
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <h2 class="section-title">Método de Pago</h2>
+            <div class="form-group">
+                <div class="payment-options">
+                    @foreach ($metodosPago as $metodo)
+                        <label class="payment-option">
+                            <input type="radio" name="metodo_pago_id" value="{{ $metodo->metodo_pago_id }}" required>
+                            {{ $metodo->metodo_pago_nombre }}
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
+            <input type="hidden" name="productos" id="productos-carrito">
+
+            <h2 class="section-title">Resumen de la Orden</h2>
+            <div class="order-summary">
+                <h3>Detalles del Pedido</h3>
+                <div id="summary-items-container"></div>
+                <div class="summary-item total-item">
+                    <span>Total a Pagar:</span>
+                    <span id="total-price" class="final-price"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-checkout-btn">Confirmar Compra</button>
+        </form>
     </div>
+</section>
 
-    <div class="form-group">
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" name="email" value="{{ Auth::user()->email ?? old('email') }}" required>
-    </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const productosInput = document.getElementById('productos-carrito');
+    const summaryContainer = document.getElementById('summary-items-container');
+    const totalPriceEl = document.getElementById('total-price');
 
-    <div class="form-group">
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" name="telefono" value="{{ old('telefono') }}" required>
-    </div>
+    function loadCartData() {
+        const checkoutItems = localStorage.getItem('checkoutItems');
+        if (checkoutItems) {
+            const productos = JSON.parse(checkoutItems);
+            productosInput.value = checkoutItems;
 
-    <div class="form-group">
-        <label for="direccion">Dirección</label>
-        <input type="text" id="direccion" name="direccion" value="{{ old('direccion') }}" required>
-    </div>
+            let total = 0;
+            summaryContainer.innerHTML = '';
 
-    <div class="form-group">
-        <label for="documento">Número de Documento</label>
-        <input type="text" id="numero_documento" name="numero_documento" value="{{ old('numero_documento') }}" required>
-    </div>
+            productos.forEach(producto => {
+                const price = parseFloat(producto.price);
+                const itemTotal = price * producto.quantity;
+                total += itemTotal;
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+                const itemDiv = document.createElement('div');
+                itemDiv.classList.add('summary-item');
+                itemDiv.innerHTML = `
+                    <span>${producto.name} (${producto.quantity})</span>
+                    <span>$${itemTotal.toFixed(2)}</span>
+                `;
+                summaryContainer.appendChild(itemDiv);
+            });
 
-    <h2 class="section-title">Método de Pago</h2>
-    <div class="form-group">
-        <div class="payment-options">
-            @foreach ($metodosPago as $metodo)
-                <label class="payment-option">
-                    <input type="radio" name="metodo_pago_id" value="{{ $metodo->metodo_pago_id }}" required>
-                    {{ $metodo->metodo_pago_nombre }}
-                </label>
-            @endforeach
-        </div>
-    </div>
-
-    <input type="hidden" name="productos" id="productos-carrito">
-
-    <h2 class="section-title">Resumen de la Orden</h2>
-    <div class="order-summary">
-        <h3>Detalles del Pedido</h3>
-        <div id="summary-items-container"></div>
-        <div class="summary-item total-item">
-            <span>Total a Pagar:</span>
-            <span id="total-price" class="final-price"></span>
-        </div>
-    </div>
-
-    <button type="submit" class="submit-checkout-btn">Confirmar Compra</button>
-</form>
-
-
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const productSummaryCheckout = document.getElementById('productSummaryCheckout');
-        const productosInput = document.getElementById('productos-carrito');
-        const summaryContainer = document.getElementById('summary-items-container');
-        const totalPriceEl = document.getElementById('total-price');
-
-        // Función para cargar los datos del carrito desde localStorage
-        function loadCartData() {
-    const checkoutItems = localStorage.getItem('checkoutItems');
-    if (checkoutItems) {
-        const productos = JSON.parse(checkoutItems);
-        productosInput.value = checkoutItems;
-
-        let total = 0;
-        summaryContainer.innerHTML = '';
-        
-        productos.forEach(producto => {
-            // Asegurarse de que el precio sea un número y no un string
-            const price = parseFloat(producto.price);
-            const itemTotal = price * producto.quantity;
-            total += itemTotal;
-            
-            const itemDiv = document.createElement('div');
-            itemDiv.classList.add('summary-item');
-            itemDiv.innerHTML = `
-                <span>${producto.name} (${producto.quantity})</span>
-                <span>$${itemTotal.toFixed(2)}</span>
-            `;
-            summaryContainer.appendChild(itemDiv);
-        });
-
-        totalPriceEl.textContent = `$${total.toFixed(2)}`;
-    } else {
-        summaryContainer.innerHTML = '<p>No hay productos en tu carrito.</p>';
-        totalPriceEl.textContent = '$0.00';
+            totalPriceEl.textContent = `$${total.toFixed(2)}`;
+        } else {
+            summaryContainer.innerHTML = '<p>No hay productos en tu carrito.</p>';
+            totalPriceEl.textContent = '$0.00';
+        }
     }
-}
 
-        // Llama a la función al cargar la página para mostrar el resumen
-        loadCartData();
+    loadCartData();
 
-        // Agrega la lógica para el formulario
-        document.getElementById('checkoutForm').addEventListener('submit', function(event) {
-            const checkoutItems = localStorage.getItem('checkoutItems');
-            if (!checkoutItems || checkoutItems === '[]') {
-                event.preventDefault(); 
-                alert('No hay productos para procesar la compra.');
-            }
-        });
+    document.getElementById('checkoutForm').addEventListener('submit', function(event) {
+        const checkoutItems = localStorage.getItem('checkoutItems');
+        if (!checkoutItems || checkoutItems === '[]') {
+            event.preventDefault(); 
+            alert('No hay productos para procesar la compra.');
+        }
     });
+});
 </script>
 </body>
 </html>
